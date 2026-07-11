@@ -4,11 +4,13 @@ services:
     env: python
     rootDir: backend
     plan: free
-    buildCommand: "pip install -r requirements.txt -c constraints.txt"
+    buildCommand: "pip install --only-binary=:all: -r requirements.txt -c constraints.txt"
     startCommand: "sh -c 'alembic upgrade head && if [ \"$SEED_DB\" = \"true\" ]; then python -m app.seed.seed; fi && uvicorn app.main:app --host 0.0.0.0 --port $PORT'"
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.10
+      - key: PIP_NO_BUILD_ISOLATION
+        value: "false"
       - key: SECRET_KEY
         generateValue: true
       - key: FRONTEND_URL
