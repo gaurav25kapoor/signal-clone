@@ -1,4 +1,6 @@
+# ==========================
 # Node / Next.js
+# ==========================
 node_modules/
 .next/
 out/
@@ -9,7 +11,9 @@ yarn-error.log*
 .pnpm-debug.log*
 .env*.local
 
+# ==========================
 # Python / FastAPI
+# ==========================
 .venv/
 __pycache__/
 *.pyc
@@ -22,13 +26,41 @@ instance/
 .webassets-cache
 .python-version
 
-# Database / SQLite
+# ==========================
+# Database
+# ==========================
 *.db
 *.sqlite
 *.sqlite3
+backend/signal.db
 
-# OS / IDE
+# ==========================
+# Environment Variables
+# ==========================
+.env
+.env.*
+!.env.example
+
+# ==========================
+# Uploads
+# ==========================
+backend/uploads/
+
+# ==========================
+# Logs
+# ==========================
+*.log
+logs/
+
+# ==========================
+# macOS / Windows
+# ==========================
 .DS_Store
+Thumbs.db
+
+# ==========================
+# IDEs
+# ==========================
 .vscode/
 .idea/
 *.suo
