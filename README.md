@@ -222,6 +222,22 @@ erDiagram
 - User search: unique indexes on `users.phone_number` and `users.username`.
 - Group lookups: `groups(conversation_id)` unique and `group_members(user_id)`.
 
+## Render Deployment
+
+This repository is ready to deploy on Render without splitting it into multiple repositories.
+
+### Render service configuration
+- Root Directory: `backend`
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `sh -c 'alembic upgrade head && if [ "$SEED_DB" = "true" ]; then python -m app.seed.seed; fi && uvicorn app.main:app --host 0.0.0.0 --port $PORT'`
+
+### Required environment variables
+- `SECRET_KEY`: a strong secret value for JWT signing
+- `FRONTEND_URL`: the public URL of the frontend app, for example `https://your-frontend.onrender.com`
+- `SEED_DB`: set to `true` only for the initial deployment if you want the demo dataset created
+
+Render will run migrations automatically before the app starts, and the seed script is safe to re-run because it skips seeding once data already exists.
+
 ## API Documentation
 
 FastAPI automatically exposes interactive swagger documentation at `http://localhost:8000/docs`.

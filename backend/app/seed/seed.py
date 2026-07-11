@@ -1,4 +1,5 @@
 import datetime
+import os
 from sqlalchemy.orm import Session
 from app.db.database import SessionLocal
 from app.models import Base
@@ -18,9 +19,22 @@ from app.models.user_settings import UserSettings
 from app.models.notification import Notification
 from app.core.security import get_password_hash
 
+def should_seed_db(db: Session) -> bool:
+    seed_enabled = os.getenv("SEED_DB", "").strip().lower()
+    if seed_enabled not in {"1", "true", "yes", "on"}:
+        return False
+
+    has_existing_data = db.query(User).first() is not None
+    return not has_existing_data
+
+
 def seed_db():
     db: Session = SessionLocal()
     try:
+        if not should_seed_db(db):
+            print("Skipping database seeding because data already exists or SEED_DB is not enabled.")
+            return
+
         # 1. Clear existing database
         db.query(Notification).delete()
         db.query(UserSession).delete()
