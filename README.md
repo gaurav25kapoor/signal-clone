@@ -228,7 +228,7 @@ This repository is ready to deploy on Render without splitting it into multiple 
 
 ### Render service configuration
 - Root Directory: `backend`
-- Build Command: `pip install -r requirements.txt`
+- Build Command: `pip install -r requirements.txt -c constraints.txt`
 - Start Command: `sh -c 'alembic upgrade head && if [ "$SEED_DB" = "true" ]; then python -m app.seed.seed; fi && uvicorn app.main:app --host 0.0.0.0 --port $PORT'`
 
 ### Required environment variables
