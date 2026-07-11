@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-signal-blue: #2c6bed;
+  --color-signal-blue-hover: #1b52c5;
+  --color-signal-dark-bg: #121212;
+  --color-signal-dark-sidebar: #1d1f23;
+  --color-signal-dark-bubble: #2a2d31;
+  --color-signal-light-bg: #ffffff;
+  --color-signal-light-sidebar: #f6f6f6;
+  --color-signal-light-bubble: #e9e9eb;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+  --sidebar-bg: #f6f6f6;
+  --sidebar-border: #e0e0e0;
+  --hover-bg: #e8eaed;
+  --bubble-sent: #2c6bed;
+  --bubble-sent-text: #ffffff;
+  --bubble-recv: #e9e9eb;
+  --bubble-recv-text: #111111;
+  --input-bg: #eef1f6;
+  --input-text: #000000;
+  --input-placeholder: #7c7c7c;
+  --border-color: #e2e8f0;
+}
+
+.dark {
+  --background: #121212;
+  --foreground: #f5f5f5;
+  --sidebar-bg: #1d1f23;
+  --sidebar-border: #2d3139;
+  --hover-bg: #2a2d31;
+  --bubble-sent: #2c6bed;
+  --bubble-sent-text: #ffffff;
+  --bubble-recv: #2a2d31;
+  --bubble-recv-text: #f5f5f5;
+  --input-bg: #2d3139;
+  --input-text: #ffffff;
+  --input-placeholder: #9ca3af;
+  --border-color: #2d3139;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Custom modern scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* Safe typography for text inputs */
+input, textarea {
+  color: var(--input-text) !important;
+  background-color: var(--input-bg) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--input-placeholder) !important;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .glass {
+  background: rgba(0, 0, 0, 0.2);
+}
